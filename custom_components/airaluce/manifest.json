@@ -1,18 +1,26 @@
 {
   "domain": "airaluce",
   "name": "AVITANA aira luce",
-  "version": "0.1.0",
-  "documentation": "https://github.com/Nordelektronik-GmbH/airaluce_Marketplace_test",
-  "issue_tracker": "https://github.com/Nordelektronik-GmbH/airaluce_Marketplace_test/issues",
+  "categories": [
+    "lighting",
+    "climate"
+  ],
+  "codeowners": [
+    "@CarstenNordE"
+  ],
   "config_flow": true,
+  "connectivity": [
+    "local"
+  ],
+  "documentation": "https://github.com/Nordelektronik-GmbH/airaluce_Marketplace_test",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/Nordelektronik-GmbH/airaluce_Marketplace_test/issues",
+  "version": "0.1.0",
   "zeroconf": [
     {
       "type": "_airaluce._tcp.local.",
       "name": "airaluce*"
     }
-  ],
-  "iot_class": "local_polling",
-  "codeowners": [
-    "@CarstenNordE"
   ]
 }
