@@ -20,11 +20,13 @@ from tests.common import MockConfigEntry
 from tests.test_util.aiohttp import AiohttpClientMocker
 
 
-def _config_entry(hass: HomeAssistant) -> MockConfigEntry:
+def _config_entry(
+    hass: HomeAssistant, host: str = "192.0.2.10", port: int = 80
+) -> MockConfigEntry:
     entry = MockConfigEntry(
         domain=DOMAIN,
         unique_id="airaluce-test",
-        data={CONF_HOST: "192.0.2.10", CONF_PORT: 80},
+        data={CONF_HOST: host, CONF_PORT: port},
     )
     entry.add_to_hass(hass)
     return entry
@@ -109,3 +111,27 @@ async def test_coordinator_wraps_state_request_errors(
         pytest.raises(UpdateFailed, match="AVITANA aira luce update failed"),
     ):
         await coordinator._async_update_data()
+
+
+@pytest.mark.parametrize(("host", "port"), [("192.0.2.10", 80), ("192.0.2.11", 8080)])
+async def test_coordinator_includes_device_address_and_error_type(
+    hass: HomeAssistant, host: str, port: int
+) -> None:
+    """Identify the device and exception when an exception has no text."""
+    config_entry = _config_entry(hass, host, port)
+    api = AiraLuceApi(hass, config_entry.data)
+    coordinator = AiraLuceCoordinator(hass, config_entry, api)
+
+    with (
+        patch.object(
+            api,
+            "async_get_state",
+            new=AsyncMock(side_effect=TimeoutError()),
+        ),
+        pytest.raises(UpdateFailed) as exc_info,
+    ):
+        await coordinator._async_update_data()
+
+    assert str(exc_info.value) == (
+        f"AVITANA aira luce update failed for http://{host}:{port}: TimeoutError"
+    )

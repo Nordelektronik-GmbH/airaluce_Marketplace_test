@@ -101,4 +101,8 @@ class AiraLuceCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         try:
             return await self.api.async_get_state()
         except Exception as err:
-            raise UpdateFailed(f"AVITANA aira luce update failed: {err}") from err
+            detail = str(err).strip()
+            reason = f"{type(err).__name__}: {detail}" if detail else type(err).__name__
+            raise UpdateFailed(
+                f"AVITANA aira luce update failed for {self.api.base_url}: {reason}"
+            ) from err

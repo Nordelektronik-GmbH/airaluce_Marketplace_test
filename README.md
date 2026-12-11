@@ -6,7 +6,13 @@ Das AVITANA aira luce System kombiniert LED-Beleuchtung mit integrierter Plasma-
 
 Dieses Repository ist derzeit ein Testrepository für die benutzerdefinierte Installation der Integration über GitHub, entweder über den Home-Assistant-Marketplace (ab Home Assistant 2026.11) oder über HACS (Home Assistant 2026.9–2026.10). Die Integration ist nicht im offiziellen HACS-Katalog gelistet.
 
-📘 **[Schritt-für-Schritt-Anleitung für das Hinzufügen der AVITANA aira luce Home-Assistant-Integration in den HA-Controller (PDF)](Hinzufuegen_der_AVITANA_aira_luce_Home_Assistant_Integration.pdf)**
+## Dokumentation
+
+📖 Kurzanleitung:
+**[AVITANA aira luce in Home Assistant einbinden](Kurz-Anleitung_AVITANA_aira_luce_in_Home_Assistant_einbinden.pdf)**
+
+📚 Ausführliche Dokumentation:
+**[Schritt-für-Schritt-Installations- und Einrichtungsanleitung](Hinzufuegen_der_AVITANA_aira_luce_Home_Assistant_Integration.pdf)**
 
 ## Inhalt
 
@@ -107,6 +113,14 @@ Wenn die WLAN-Konfiguration erfolgreich übernommen wurde, wird der Setup-Access
 Repository-Adresse:
 
 [https://github.com/Nordelektronik-GmbH/airaluce_Marketplace_test](https://github.com/Nordelektronik-GmbH/airaluce_Marketplace_test)
+
+### GitHub-Konto anlegen
+
+Für die Installation dieser Integration benötigst du ein kostenloses GitHub-Konto. Die Integration ist derzeit **nicht im offiziellen Katalog gelistet** und wird daher als benutzerdefiniertes Repository installiert. Home Assistant und HACS benötigen GitHub-Autorisierung zum Hinzufügen benutzerdefinierter Repositories.
+
+**Wichtig:** GitHub-Autorisierung ist **nur erforderlich** für das Hinzufügen dieser benutzerdefinierten Integration. Du kannst den Marketplace durchsuchen und andere Katalog-Integrationen ohne GitHub-Konto installieren.
+
+Erstelle ein kostenloses Konto auf [github.com](https://github.com/), falls du noch keines hast. Die Autorisierung erfolgt über GitHub Device Flow und benötigt keinen direkten Zugriff auf deine persönlichen Daten.
 
 ### Installationsweg nach Home-Assistant-Version wählen
 

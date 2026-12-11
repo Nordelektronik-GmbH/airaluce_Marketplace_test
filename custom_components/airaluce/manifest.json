@@ -10,7 +10,7 @@
   ],
   "config_flow": true,
   "connectivity": [
-    "local"
+    "network"
   ],
   "documentation": "https://github.com/Nordelektronik-GmbH/airaluce_Marketplace_test",
   "integration_type": "device",

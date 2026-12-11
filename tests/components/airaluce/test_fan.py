@@ -5,6 +5,7 @@ import pytest
 from homeassistant.components.airaluce.const import DOMAIN
 from homeassistant.const import CONF_HOST, CONF_PORT, STATE_OFF, STATE_ON
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
 
 from tests.common import MockConfigEntry
 from tests.test_util.aiohttp import AiohttpClientMocker
@@ -46,7 +47,14 @@ async def test_fan_state_uses_master_power_and_retains_speed(
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
 
-    state = hass.states.get("fan.airaluce_fan")
+    entity_id = er.async_get(hass).async_get_entity_id(
+        "fan",
+        DOMAIN,
+        "airaluce-fan-test_fan",
+    )
+    assert entity_id is not None
+
+    state = hass.states.get(entity_id)
     assert state is not None
     assert state.state == expected_state
     assert state.attributes["percentage"] == expected_percentage

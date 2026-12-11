@@ -7,6 +7,10 @@
         "data": {
           "host": "Host",
           "port": "Port"
+        },
+        "data_description": {
+          "host": "IP address or hostname of the AVITANA aira luce device, without http://.",
+          "port": "TCP port of the device. Normally 80."
         }
       },
       "confirm": {

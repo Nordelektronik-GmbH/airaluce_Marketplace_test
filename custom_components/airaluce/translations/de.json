@@ -7,6 +7,10 @@
         "data": {
           "host": "Host",
           "port": "Port"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder Hostname der AVITANA aira luce Leuchte, ohne http://.",
+          "port": "TCP-Port der Leuchte. Normalerweise 80."
         }
       },
       "confirm": {
@@ -15,7 +19,7 @@
       }
     },
     "error": {
-      "cannot_connect": "Verbindung zum Gerät fehlgeschlagen.",
+      "cannot_connect": "Verbindung zum Gerät konnte nicht hergestellt werden.",
       "invalid_unique_id": "Das Gerät hat keine gültige Geräte-ID bereitgestellt."
     },
     "abort": {
